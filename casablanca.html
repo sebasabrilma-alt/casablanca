@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabaña Casablanca · Barbosa, Santander</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#1C3A2A;--verde-medio:#4A7C59;--crema:#F5F0E8;--dorado:#D4A853;--carbon:#2C2C2A;--crema-oscuro:#EAE4D8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--crema);color:var(--carbon);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;background:rgba(28,58,42,0.96);backdrop-filter:blur(12px);transition:padding 0.3s;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--crema);letter-spacing:2px;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{color:rgba(245,240,232,0.75);text-decoration:none;font-size:13px;letter-spacing:.5px;transition:color .2s;}
+.nav-links a:hover{color:var(--dorado);}
+.nav-cta{background:var(--dorado);color:var(--verde);padding:10px 24px;border-radius:4px;font-size:12px;font-weight:500;letter-spacing:1px;text-decoration:none;text-transform:uppercase;transition:opacity .2s;}
+.nav-cta:hover{opacity:.85;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.hamburger span{width:24px;height:2px;background:var(--crema);border-radius:2px;display:block;}
+.mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(28,58,42,0.98);z-index:99;padding:20px 24px;flex-direction:column;gap:0;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:rgba(245,240,232,0.8);text-decoration:none;font-size:15px;padding:14px 0;border-bottom:1px solid rgba(245,240,232,0.08);}
+.mobile-menu a:last-child{border-bottom:none;color:var(--dorado);}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;background:var(--verde);overflow:hidden;}
+.hero-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1600') center/cover no-repeat;opacity:.4;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(28,58,42,.7) 0%,rgba(28,58,42,.4) 50%,rgba(28,58,42,.85) 100%);}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:820px;animation:fadeUp .9s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{font-size:11px;letter-spacing:3px;color:var(--dorado);text-transform:uppercase;margin-bottom:18px;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,9vw,96px);font-weight:700;color:var(--crema);line-height:1;margin-bottom:20px;}
+.hero-title em{color:var(--dorado);font-style:italic;}
+.hero-sub{font-size:16px;color:rgba(245,240,232,.7);line-height:1.7;max-width:480px;margin:0 auto 36px;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-gold{background:var(--dorado);color:var(--verde);padding:14px 32px;border-radius:4px;font-size:13px;font-weight:500;letter-spacing:1.5px;text-decoration:none;text-transform:uppercase;transition:all .2s;display:inline-block;}
+.btn-gold:hover{background:#c49840;transform:translateY(-2px);}
+.btn-outline{border:1.5px solid rgba(245,240,232,.45);color:var(--crema);padding:14px 32px;border-radius:4px;font-size:13px;letter-spacing:1.5px;text-decoration:none;text-transform:uppercase;transition:all .2s;display:inline-block;}
+.btn-outline:hover{border-color:var(--crema);}
+.hero-stats{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);z-index:2;display:flex;gap:52px;animation:fadeUp .9s .3s ease both;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--dorado);text-align:center;}
+.stat-label{font-size:10px;color:rgba(245,240,232,.5);letter-spacing:1.5px;text-transform:uppercase;text-align:center;margin-top:2px;}
+
+/* STRIP */
+.strip{background:var(--verde);display:flex;overflow:hidden;}
+.strip-item{flex:1;padding:28px 20px;text-align:center;border-right:1px solid rgba(245,240,232,.1);}
+.strip-item:last-child{border-right:none;}
+.strip-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--dorado);}
+.strip-label{font-size:11px;color:rgba(245,240,232,.55);letter-spacing:1px;margin-top:3px;}
+
+/* SECTIONS */
+section{padding:88px 48px;}
+.sec-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--verde-medio);margin-bottom:10px;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,56px);font-weight:700;color:var(--verde);line-height:1.1;margin-bottom:14px;}
+.sec-title.light{color:var(--crema);}
+.sec-sub{font-size:15px;color:#777;line-height:1.7;max-width:520px;}
+.sec-sub.light{color:rgba(245,240,232,.6);}
+.gold-bar{width:40px;height:2px;background:var(--dorado);margin:14px 0 32px;}
+
+/* GALERIA */
+.galeria{background:var(--crema);}
+.gal-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;flex-wrap:wrap;gap:16px;}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:260px 200px;gap:10px;}
+.gal-item{border-radius:8px;overflow:hidden;position:relative;cursor:pointer;}
+.gal-item:first-child{grid-column:span 2;}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.gal-item:hover img{transform:scale(1.05);}
+.gal-item::after{content:'';position:absolute;inset:0;background:rgba(28,58,42,0);transition:background .3s;}
+.gal-item:hover::after{background:rgba(28,58,42,.2);}
+
+/* AMENITIES */
+.amenities{background:var(--verde);}
+.amen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:36px;}
+.amen-card{background:rgba(245,240,232,.07);border:1px solid rgba(245,240,232,.1);border-radius:10px;padding:22px 18px;transition:all .2s;}
+.amen-card:hover{background:rgba(245,240,232,.12);border-color:rgba(212,168,83,.3);transform:translateY(-3px);}
+.amen-icon{width:42px;height:42px;background:rgba(212,168,83,.13);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+.amen-icon svg{width:20px;height:20px;stroke:var(--dorado);fill:none;stroke-width:1.8;}
+.amen-name{font-size:14px;font-weight:500;color:var(--crema);margin-bottom:4px;}
+.amen-desc{font-size:12px;color:rgba(245,240,232,.45);line-height:1.5;}
+
+/* PRECIOS */
+.precios{background:var(--crema-oscuro);}
+.precio-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px;}
+.precio-card{background:var(--crema);border-radius:14px;padding:36px 28px;border:1px solid rgba(28,58,42,.1);transition:all .3s;position:relative;}
+.precio-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(28,58,42,.1);}
+.precio-card.feat{background:var(--verde);}
+.precio-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--dorado);color:var(--verde);font-size:10px;font-weight:700;letter-spacing:1.5px;padding:5px 18px;border-radius:20px;text-transform:uppercase;white-space:nowrap;}
+.precio-tipo{font-size:10px;letter-spacing:2px;color:var(--verde-medio);text-transform:uppercase;margin-bottom:8px;}
+.precio-tipo.l{color:rgba(245,240,232,.55);}
+.precio-nombre{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--verde);margin-bottom:18px;}
+.precio-nombre.l{color:var(--crema);}
+.precio-desde{font-size:11px;color:#aaa;margin-bottom:4px;}
+.precio-desde.l{color:rgba(245,240,232,.45);}
+.precio-num{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:700;color:var(--dorado);line-height:1;}
+.precio-por{font-size:12px;color:#aaa;margin-top:4px;margin-bottom:22px;}
+.precio-por.l{color:rgba(245,240,232,.45);}
+.precio-line{width:32px;height:1.5px;background:var(--dorado);margin-bottom:18px;}
+.precio-features{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:26px;}
+.precio-features li{font-size:13px;color:#666;display:flex;align-items:flex-start;gap:10px;line-height:1.4;}
+.precio-features.l li{color:rgba(245,240,232,.7);}
+.precio-features li::before{content:'';width:16px;height:16px;min-width:16px;border-radius:50%;background:rgba(74,124,89,.12);border:1px solid var(--verde-medio);margin-top:1px;}
+.precio-features.l li::before{background:rgba(212,168,83,.12);border-color:var(--dorado);}
+.btn-res{display:block;text-align:center;background:var(--dorado);color:var(--verde);padding:13px;border-radius:6px;font-size:12px;font-weight:500;letter-spacing:1.5px;text-decoration:none;text-transform:uppercase;transition:opacity .2s;}
+.btn-res:hover{opacity:.85;}
+.btn-res.out{background:transparent;border:1.5px solid rgba(245,240,232,.35);color:var(--crema);}
+.btn-res.out:hover{background:rgba(245,240,232,.08);opacity:1;}
+
+/* CALENDAR */
+.disponibilidad{background:var(--crema);}
+.cal-wrap{margin-top:36px;background:white;border-radius:16px;border:1px solid rgba(28,58,42,.09);overflow:hidden;max-width:680px;}
+.cal-head{background:var(--verde);padding:18px 26px;display:flex;justify-content:space-between;align-items:center;}
+.cal-month-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--crema);}
+.cal-navs{display:flex;gap:8px;}
+.cal-navs button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(245,240,232,.25);background:transparent;color:var(--crema);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.cal-navs button:hover{background:rgba(245,240,232,.15);}
+.cal-body{padding:18px 26px 22px;}
+.cal-dn{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:6px;}
+.cal-dn div{text-align:center;font-size:10px;letter-spacing:1px;color:#bbb;text-transform:uppercase;padding:6px 0;}
+.cal-ds{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cd{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:6px;cursor:pointer;transition:all .15s;color:var(--carbon);}
+.cd:hover:not(.occ):not(.emp){background:rgba(28,58,42,.07);}
+.cd.emp{cursor:default;}
+.cd.tod{border:1.5px solid var(--verde-medio);color:var(--verde);font-weight:500;}
+.cd.occ{background:rgba(212,168,83,.12);color:#ccc;cursor:not-allowed;text-decoration:line-through;}
+.cd.sel{background:var(--verde);color:var(--crema);font-weight:500;}
+.cal-leg{display:flex;gap:18px;padding:0 26px 18px;flex-wrap:wrap;}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:11px;color:#999;}
+.leg-dot{width:11px;height:11px;border-radius:3px;}
+.cal-foot{padding:14px 26px;background:rgba(74,124,89,.05);border-top:1px solid rgba(28,58,42,.07);font-size:13px;color:#777;}
+.cal-foot strong{color:var(--verde);}
+
+/* RESEÑAS */
+.resenas{background:var(--verde);}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:36px;}
+.res-card{background:rgba(245,240,232,.07);border:1px solid rgba(245,240,232,.1);border-radius:12px;padding:26px 22px;transition:all .2s;}
+.res-card:hover{background:rgba(245,240,232,.11);border-color:rgba(212,168,83,.22);}
+.stars{color:var(--dorado);font-size:13px;letter-spacing:2px;margin-bottom:14px;}
+.res-text{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:rgba(245,240,232,.88);line-height:1.6;margin-bottom:18px;}
+.res-autor{display:flex;align-items:center;gap:11px;}
+.res-av{width:36px;height:36px;border-radius:50%;background:rgba(212,168,83,.18);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:var(--dorado);}
+.res-name{font-size:13px;font-weight:500;color:var(--crema);}
+.res-src{font-size:11px;color:rgba(245,240,232,.38);margin-top:2px;}
+
+/* FAQ */
+.faq{background:var(--crema-oscuro);}
+.faq-list{margin-top:36px;max-width:700px;display:flex;flex-direction:column;gap:10px;}
+.faq-item{background:var(--crema);border-radius:10px;border:1px solid rgba(28,58,42,.08);overflow:hidden;}
+.faq-q{padding:18px 22px;font-size:15px;font-weight:500;color:var(--verde);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:background .2s;}
+.faq-q:hover{background:rgba(28,58,42,.03);}
+.faq-ico{width:22px;height:22px;border-radius:50%;background:rgba(28,58,42,.08);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--verde);transition:transform .3s;flex-shrink:0;}
+.faq-item.open .faq-ico{transform:rotate(45deg);}
+.faq-a{font-size:14px;color:#666;line-height:1.7;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;padding:0 22px;}
+.faq-item.open .faq-a{max-height:200px;padding:0 22px 18px;}
+
+/* UBICACION */
+.ubicacion{background:var(--crema);}
+.ubic-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;margin-top:36px;}
+.mapa{border-radius:12px;overflow:hidden;height:380px;}
+.mapa iframe{width:100%;height:100%;border:none;}
+.dists{display:flex;flex-direction:column;gap:12px;margin-top:22px;}
+.dist-item{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;background:rgba(28,58,42,.05);border-radius:8px;border-left:3px solid var(--dorado);}
+.dist-city{font-size:14px;font-weight:500;color:var(--verde);}
+.dist-time{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--dorado);}
+.ubic-datos{display:flex;flex-direction:column;gap:9px;margin-top:14px;}
+.ubic-dato{display:flex;align-items:center;gap:9px;font-size:13px;color:#777;}
+.ubic-dato svg{width:15px;height:15px;stroke:var(--verde-medio);fill:none;flex-shrink:0;stroke-width:2;}
+
+/* CONTACTO */
+.contacto{background:var(--verde);}
+.form-wrap{max-width:660px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px;}
+.fg{display:flex;flex-direction:column;gap:6px;}
+.fg.full{grid-column:span 2;}
+label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(245,240,232,.55);}
+input,select,textarea{background:rgba(245,240,232,.08);border:1px solid rgba(245,240,232,.14);border-radius:6px;padding:13px 16px;font-size:14px;color:var(--crema);font-family:'DM Sans',sans-serif;transition:border-color .2s;outline:none;width:100%;}
+input::placeholder,textarea::placeholder{color:rgba(245,240,232,.28);}
+input:focus,select:focus,textarea:focus{border-color:var(--dorado);}
+select option{background:var(--verde);}
+textarea{resize:vertical;min-height:90px;}
+.btn-wa{margin-top:18px;display:inline-flex;align-items:center;gap:10px;background:var(--dorado);color:var(--verde);padding:15px 32px;border-radius:6px;font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-wa:hover{background:#c49840;transform:translateY(-2px);}
+.btn-wa svg{width:20px;height:20px;fill:var(--verde);}
+
+/* FOOTER */
+footer{background:var(--carbon);padding:48px 48px 28px;}
+.ft-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap;margin-bottom:36px;}
+.ft-brand .logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--crema);letter-spacing:2px;}
+.ft-brand p{font-size:13px;color:rgba(245,240,232,.38);margin-top:8px;max-width:200px;line-height:1.6;}
+.ft-col h4{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dorado);margin-bottom:14px;}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.ft-col a{font-size:13px;color:rgba(245,240,232,.45);text-decoration:none;transition:color .2s;}
+.ft-col a:hover{color:var(--crema);}
+.ft-bottom{border-top:1px solid rgba(245,240,232,.08);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.ft-bottom p{font-size:12px;color:rgba(245,240,232,.28);}
+.socials{display:flex;gap:10px;}
+.soc{width:32px;height:32px;border-radius:50%;border:1px solid rgba(245,240,232,.14);display:flex;align-items:center;justify-content:center;color:rgba(245,240,232,.45);font-size:12px;text-decoration:none;transition:all .2s;font-weight:500;}
+.soc:hover{border-color:var(--dorado);color:var(--dorado);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:14px 20px;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  section{padding:60px 20px;}
+  .strip{flex-wrap:wrap;}
+  .strip-item{flex:1 1 33%;}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .gal-item:first-child{grid-column:span 2;height:200px;}
+  .gal-item{height:140px;}
+  .precio-grid{grid-template-columns:1fr;}
+  .ubic-grid{grid-template-columns:1fr;}
+  .mapa{height:240px;}
+  .form-grid{grid-template-columns:1fr;}
+  .fg.full{grid-column:span 1;}
+  .hero-stats{gap:20px;bottom:20px;}
+  .ft-top{flex-direction:column;}
+  footer{padding:40px 20px 24px;}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo">CASABLANCA</div>
+  <ul class="nav-links">
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#disponibilidad">Disponibilidad</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Reservar</a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#galeria" onclick="closeMenu()">Galería</a>
+  <a href="#amenities" onclick="closeMenu()">Amenities</a>
+  <a href="#precios" onclick="closeMenu()">Precios</a>
+  <a href="#disponibilidad" onclick="closeMenu()">Disponibilidad</a>
+  <a href="#ubicacion" onclick="closeMenu()">Ubicación</a>
+  <a href="#faq" onclick="closeMenu()">Preguntas frecuentes</a>
+  <a href="#contacto" onclick="closeMenu()">Reservar ahora →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">📍 Barbosa, Santander · Río Suárez</div>
+    <h1 class="hero-title">Cabaña<br><em>Casablanca</em></h1>
+    <p class="hero-sub">El lugar donde los grupos grandes encuentran todo en un solo sitio. Naturaleza, descanso y comodidad real.</p>
+    <div class="hero-btns">
+      <a href="#contacto" class="btn-gold">Reservar ahora</a>
+      <a href="#galeria" class="btn-outline">Ver la cabaña</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">+450</div><div class="stat-label">Huéspedes</div></div>
+    <div><div class="stat-num">17</div><div class="stat-label">Personas máx.</div></div>
+    <div><div class="stat-num">5★</div><div class="stat-label">Reseñas</div></div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item"><div class="strip-num">5</div><div class="strip-label">Habitaciones</div></div>
+  <div class="strip-item"><div class="strip-num">16</div><div class="strip-label">Camas</div></div>
+  <div class="strip-item"><div class="strip-num">3</div><div class="strip-label">Baños</div></div>
+  <div class="strip-item"><div class="strip-num">17</div><div class="strip-label">Personas</div></div>
+  <div class="strip-item"><div class="strip-num">$60k</div><div class="strip-label">Desde / persona</div></div>
+</div>
+
+<!-- GALERIA -->
+<section class="galeria" id="galeria">
+  <div class="gal-header">
+    <div>
+      <div class="sec-tag">Fotografías</div>
+      <h2 class="sec-title">Conoce Casablanca</h2>
+      <div class="gold-bar"></div>
+    </div>
+    <p class="sec-sub">Cada rincón pensado para que lo único en lo que pienses sea disfrutar.</p>
+  </div>
+  <div class="gal-grid">
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=900" alt="Cabaña exterior"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=500" alt="Piscina"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=500" alt="Zona BBQ"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=500" alt="Habitación"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500" alt="Vista montañas"></div>
+  </div>
+  <p style="font-size:12px;color:#bbb;margin-top:12px;text-align:right;">* Reemplaza las fotos con las imágenes reales de la cabaña</p>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities" id="amenities">
+  <div class="sec-tag" style="color:var(--verde-medio);">Incluido en tu reserva</div>
+  <h2 class="sec-title light">Todo lo que necesitas</h2>
+  <div class="gold-bar"></div>
+  <p class="sec-sub light">Lleguen con las ganas — el resto ya está listo.</p>
+  <div class="amen-grid">
+    <div class="amen-card">
+      <div class="amen-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="amen-name">5 Habitaciones</div>
+      <div class="amen-desc">16 camas · 3 baños · toallas y ropa de cama incluidas</div>
+    </div>
+    <div class="amen-card">
+      <div class="amen-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M12 16v6M8 22h8"/></svg></div>
+      <div class="amen-name">Piscina</div>
+      <div class="amen-desc">Para refrescarse con todo el grupo</div>
+    </div>
+    <div class="amen-card">
+      <div class="amen-icon"><svg viewBox="0 0 24 24"><path d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg></div>
+      <div class="amen-name">Fogata</div>
+      <div class="amen-desc">La leña está lista — solo hay que prender</div>
+    </div>
+    <div class="amen-card">
+      <div class="amen-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+      <div class="amen-name">Zona BBQ</div>
+      <div class="amen-desc">Parrilla equipada para los asados del grupo</div>
+    </div>
+    <div class="amen-card">
+      <div class="amen-icon"><svg viewBox="0 0 24 24"><path d="M3 9h18v10a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path d="M3 9V7a2 2 0 012-2h14a2 2 0 012 2v2"/></svg></div>
+      <div class="amen-name">Pérgola</div>
+      <div class="amen-desc">Con vista a las montañas — el mejor rincón</div>
+    </div>
+    <div class="amen-card">
+      <div class="amen-icon"><svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
+      <div class="amen-name">Cocina equipada</div>
+      <div class="amen-desc">Todo para preparar los platos del grupo</div>
+    </div>
+    <div class="amen-card">
+      <div class="amen-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <div class="amen-name">WiFi · TV</div>
+      <div class="amen-desc">Para los momentos de descanso adentro</div>
+    </div>
+    <div class="amen-card">
+      <div class="amen-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2m-3.27-7.73l-1.42 1.42M6.69 17.31l-1.42 1.42m12.02 0l-1.42-1.42M6.69 6.69L5.27 5.27"/></svg></div>
+      <div class="amen-name">Ping pong · Bolirana</div>
+      <div class="amen-desc">Juegos para todas las edades</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section class="precios" id="precios">
+  <div class="sec-tag">Tarifas</div>
+  <h2 class="sec-title">Planes y precios</h2>
+  <div class="gold-bar"></div>
+  <p class="sec-sub">Costos por persona según la fecha. Escríbenos para tu cotización exacta.</p>
+  <div class="precio-grid">
+    <div class="precio-card">
+      <div class="precio-tipo">Cabaña individual</div>
+      <div class="precio-nombre">Hasta 17 personas</div>
+      <div class="precio-desde">Desde</div>
+      <div class="precio-num">$60k</div>
+      <div class="precio-por">por persona / por noche</div>
+      <div class="precio-line"></div>
+      <ul class="precio-features">
+        <li>5 habitaciones · 16 camas · 3 baños</li>
+        <li>Piscina, BBQ, fogata y pérgola</li>
+        <li>Cocina equipada · WiFi · TV</li>
+        <li>Juegos de mesa y exterior</li>
+        <li>Toallas y ropa de cama incluidas</li>
+      </ul>
+      <a href="#contacto" class="btn-res">Consultar disponibilidad</a>
+    </div>
+    <div class="precio-card feat">
+      <div class="precio-badge">Más solicitado</div>
+      <div class="precio-tipo l">Doble cabaña</div>
+      <div class="precio-nombre l">Hasta 25 personas</div>
+      <div class="precio-desde l">Desde</div>
+      <div class="precio-num">$60k</div>
+      <div class="precio-por l">por persona / por noche</div>
+      <div class="precio-line"></div>
+      <ul class="precio-features l">
+        <li>Dos cabañas unidas</li>
+        <li>Perfecto para familias grandes</li>
+        <li>Eventos y reuniones de empresa</li>
+        <li>Todas las amenidades incluidas</li>
+        <li>Precio según fecha y grupo</li>
+      </ul>
+      <a href="#contacto" class="btn-res out">Consultar disponibilidad</a>
+    </div>
+  </div>
+  <p style="font-size:13px;color:#999;margin-top:16px;">* Los precios varían según la fecha y temporada.</p>
+</section>
+
+<!-- DISPONIBILIDAD -->
+<section class="disponibilidad" id="disponibilidad">
+  <div class="sec-tag">Calendario</div>
+  <h2 class="sec-title">Fechas disponibles</h2>
+  <div class="gold-bar"></div>
+  <p class="sec-sub">Consulta disponibilidad y escríbenos para confirmar tu fecha.</p>
+  <div class="cal-wrap">
+    <div class="cal-head">
+      <div class="cal-month-name" id="calTitle">Marzo 2026</div>
+      <div class="cal-navs">
+        <button onclick="changeMonth(-1)">‹</button>
+        <button onclick="changeMonth(1)">›</button>
+      </div>
+    </div>
+    <div class="cal-body">
+      <div class="cal-dn">
+        <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
+      </div>
+      <div class="cal-ds" id="calDays"></div>
+    </div>
+    <div class="cal-leg">
+      <div class="leg-item"><div class="leg-dot" style="background:rgba(28,58,42,.08);border:1.5px solid var(--verde-medio);"></div>Hoy</div>
+      <div class="leg-item"><div class="leg-dot" style="background:rgba(212,168,83,.15);"></div>Ocupado</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--verde);"></div>Seleccionado</div>
+    </div>
+    <div class="cal-foot"><strong>¿Tu fecha está disponible?</strong> Escríbenos por WhatsApp y la confirmamos en minutos.</div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section class="resenas" id="resenas">
+  <div class="sec-tag" style="color:var(--verde-medio);">Lo que dicen</div>
+  <h2 class="sec-title light">Nuestros huéspedes</h2>
+  <div class="gold-bar"></div>
+  <div class="res-grid">
+    <div class="res-card">
+      <div class="stars">★★★★★</div>
+      <div class="res-text">"Nuestra experiencia fue simplemente increíble. Desde el momento en que llegamos, la atención fue excelente. Siempre muy amables y dispuestos a ayudarnos."</div>
+      <div class="res-autor"><div class="res-av">SV</div><div><div class="res-name">Sofía Vargas</div><div class="res-src">Instagram</div></div></div>
+    </div>
+    <div class="res-card">
+      <div class="stars">★★★★★</div>
+      <div class="res-text">"Demasiado lindo, un lugar muy cómodo y tranquilo y la atención excelente. Muy recomendado. Sin duda volveremos con la familia."</div>
+      <div class="res-autor"><div class="res-av">NM</div><div><div class="res-name">Natalia Medina</div><div class="res-src">Google Maps</div></div></div>
+    </div>
+    <div class="res-card">
+      <div class="stars">★★★★★</div>
+      <div class="res-text">"El lugar perfecto para desconectarse. La cabaña estaba impecable, la piscina increíble y las montañas hacen que no quieras volver a la ciudad."</div>
+      <div class="res-autor"><div class="res-av">JP</div><div><div class="res-name">Juan Pablo R.</div><div class="res-src">Google Maps</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="sec-tag">Preguntas frecuentes</div>
+  <h2 class="sec-title">¿Tienes dudas?</h2>
+  <div class="gold-bar"></div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Cuántas personas pueden hospedarse?<div class="faq-ico">+</div></div>
+      <div class="faq-a">En modalidad individual la cabaña tiene capacidad para hasta 17 personas. En modalidad doble (dos cabañas) el espacio es para hasta 25 personas. Ideal para familias grandes, grupos de amigos o eventos corporativos.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Aceptan mascotas?<div class="faq-ico">+</div></div>
+      <div class="faq-a">Sí, las mascotas son bienvenidas. Solo avísanos al hacer la reserva.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Cómo funciona la reserva?<div class="faq-ico">+</div></div>
+      <div class="faq-a">Escríbenos por WhatsApp con tu fecha y número de personas, confirmamos disponibilidad, y con el 30% de anticipo tu fecha queda separada. El resto se cancela al llegar.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Qué está incluido en la tarifa?<div class="faq-ico">+</div></div>
+      <div class="faq-a">Incluye todas las instalaciones (piscina, BBQ, fogata, pérgola, juegos), toallas, ropa de cama, almohadas, cocina completamente equipada, WiFi y TV. Solo necesitas traer el mercado y las bebidas.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Qué tan lejos queda del centro de Barbosa?<div class="faq-ico">+</div></div>
+      <div class="faq-a">A solo 5 minutos del centro de Barbosa, por vía completamente pavimentada. Sin trochas ni caminos difíciles.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Cuándo debo reservar con anticipación?<div class="faq-ico">+</div></div>
+      <div class="faq-a">Semana Santa, puentes festivos y diciembre tienen alta demanda. Recomendamos reservar con al menos 3 semanas de anticipación en esas fechas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACION -->
+<section class="ubicacion" id="ubicacion">
+  <div class="sec-tag">Cómo llegar</div>
+  <h2 class="sec-title">Ubicación</h2>
+  <div class="gold-bar"></div>
+  <div class="ubic-grid">
+    <div>
+      <p class="sec-sub">A solo 5 minutos del centro de Barbosa, Santander. Vía 100% pavimentada — sin trochas.</p>
+      <div class="dists">
+        <div class="dist-item"><span class="dist-city">Bogotá</span><span class="dist-time">~3 hrs</span></div>
+        <div class="dist-item"><span class="dist-city">Bucaramanga</span><span class="dist-time">~1.5 hrs</span></div>
+        <div class="dist-item"><span class="dist-city">Tunja</span><span class="dist-time">~2 hrs</span></div>
+        <div class="dist-item"><span class="dist-city">San Gil</span><span class="dist-time">~45 min</span></div>
+        <div class="dist-item"><span class="dist-city">Villa de Leyva</span><span class="dist-time">~2.5 hrs</span></div>
+      </div>
+      <div class="ubic-datos">
+        <div class="ubic-dato"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Barbosa, Santander · A orillas del Río Suárez</div>
+        <div class="ubic-dato"><svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3"/><rect x="9" y="11" width="14" height="10" rx="2"/></svg>Vía 100% pavimentada · Sin trochas</div>
+      </div>
+    </div>
+    <div class="mapa">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63526.123!2d-73.5968!3d6.1847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e440a6e6f4b2d3f%3A0x8f2b1234567890ab!2sBarbosa%2C+Santander!5e0!3m2!1ses!2sco!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="form-wrap">
+    <div class="sec-tag" style="color:var(--verde-medio);">Reservas</div>
+    <h2 class="sec-title light">¿Cuándo es<br>la de ustedes?</h2>
+    <div class="gold-bar"></div>
+    <p class="sec-sub light">Cuéntanos tu fecha y número de personas — te cotizamos en minutos.</p>
+    <div class="form-grid">
+      <div class="fg"><label>Nombre</label><input type="text" id="fn" placeholder="Tu nombre"/></div>
+      <div class="fg"><label>WhatsApp</label><input type="tel" id="ft" placeholder="Tu número"/></div>
+      <div class="fg"><label>Fecha de llegada</label><input type="date" id="fl"/></div>
+      <div class="fg"><label>Fecha de salida</label><input type="date" id="fs"/></div>
+      <div class="fg"><label>Número de personas</label>
+        <select id="fp">
+          <option value="">Seleccionar...</option>
+          <option>1 - 5 personas</option>
+          <option>6 - 10 personas</option>
+          <option>11 - 15 personas</option>
+          <option>16 - 17 personas</option>
+          <option>18 - 25 personas (doble)</option>
+        </select>
+      </div>
+      <div class="fg"><label>¿Mascotas?</label>
+        <select id="fm">
+          <option value="">Seleccionar...</option>
+          <option>No</option>
+          <option>Sí, una mascota</option>
+          <option>Sí, varias mascotas</option>
+        </select>
+      </div>
+      <div class="fg full"><label>Mensaje adicional (opcional)</label><textarea id="fmsg" placeholder="¿Alguna pregunta o detalle especial?"></textarea></div>
+    </div>
+    <button class="btn-wa" onclick="enviarWA()">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Enviar por WhatsApp
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div class="ft-brand">
+      <div class="logo">CASABLANCA</div>
+      <p>Cabaña campestre en Barbosa, Santander. El lugar perfecto para desconectarse.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Navegar</h4>
+      <ul>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#disponibilidad">Disponibilidad</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/573000000000">WhatsApp</a></li>
+        <li><a href="https://instagram.com/casa_blanca.12">Instagram</a></li>
+        <li><a href="#ubicacion">Cómo llegar</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <p>© 2025 Cabaña Casablanca · Barbosa, Santander</p>
+    <div class="socials">
+      <a href="https://instagram.com/casa_blanca.12" class="soc">ig</a>
+      <a href="https://wa.me/573000000000" class="soc">wa</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  const n=document.getElementById('nav');
+  n.style.padding=window.scrollY>60?'12px 48px':'18px 48px';
+});
+
+// MOBILE MENU
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open');}
+
+// CALENDARIO
+let curDate=new Date(2026,2,1);
+const occupied={'2026-3':[14,15,16,21,22,28,29,30],'2026-4':[1,2,3,4,5,6,7,18,19,25,26],'2026-5':[1,2,9,10,23,24],'2026-6':[13,14,20,21]};
+const meses=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+
+function renderCal(){
+  const y=curDate.getFullYear(),m=curDate.getMonth();
+  document.getElementById('calTitle').textContent=meses[m]+' '+y;
+  const key=y+'-'+(m+1);
+  const occ=occupied[key]||[];
+  const first=new Date(y,m,1).getDay();
+  const dim=new Date(y,m+1,0).getDate();
+  const today=new Date();
+  let h='';
+  for(let i=0;i<first;i++)h+='<div class="cd emp"></div>';
+  for(let d=1;d<=dim;d++){
+    const isToday=today.getDate()===d&&today.getMonth()===m&&today.getFullYear()===y;
+    const isOcc=occ.includes(d);
+    let c='cd'+(isToday?' tod':'')+(isOcc?' occ':' avail');
+    h+=`<div class="${c}" onclick="selDay(this,${d})">${d}</div>`;
+  }
+  document.getElementById('calDays').innerHTML=h;
+}
+
+function changeMonth(dir){curDate.setMonth(curDate.getMonth()+dir);renderCal();}
+
+function selDay(el,d){
+  if(el.classList.contains('occ'))return;
+  document.querySelectorAll('.cd.sel').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+  const y=curDate.getFullYear(),m=String(curDate.getMonth()+1).padStart(2,'0'),day=String(d).padStart(2,'0');
+  const inp=document.getElementById('fl');
+  if(inp)inp.value=`${y}-${m}-${day}`;
+}
+
+renderCal();
+
+// FAQ
+function toggleFaq(el){
+  const item=el.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+// WHATSAPP
+function enviarWA(){
+  const n=document.getElementById('fn').value;
+  const t=document.getElementById('ft').value;
+  const l=document.getElementById('fl').value;
+  const s=document.getElementById('fs').value;
+  const p=document.getElementById('fp').value;
+  const mc=document.getElementById('fm').value;
+  const msg=document.getElementById('fmsg').value;
+  if(!n||!l||!p){alert('Por favor completa nombre, fecha de llegada y número de personas.');return;}
+  let txt=`¡Hola! Quiero consultar disponibilidad en Cabaña Casablanca 🏡\n\n`;
+  txt+=`👤 Nombre: ${n}\n`;
+  if(t)txt+=`📱 Teléfono: ${t}\n`;
+  txt+=`📅 Llegada: ${l}\n`;
+  if(s)txt+=`📅 Salida: ${s}\n`;
+  txt+=`👥 Personas: ${p}\n`;
+  if(mc)txt+=`🐾 Mascotas: ${mc}\n`;
+  if(msg)txt+=`💬 ${msg}\n`;
+  // IMPORTANTE: Reemplaza 573000000000 con el número real de WhatsApp de la cabaña
+  window.open(`https://wa.me/573000000000?text=${encodeURIComponent(txt)}`,'_blank');
+}
+</script>
+</body>
+</html>
